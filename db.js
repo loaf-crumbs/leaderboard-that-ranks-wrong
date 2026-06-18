@@ -4,10 +4,10 @@
 // game clients, and nobody coerced them on the way in.
 
 const PLAYERS = [
+  { id: 'p-dan', name: 'Dan', score: '25' },
+  { id: 'p-ben', name: 'Ben', score: '90' },
   { id: 'p-finn', name: 'Finn', score: '110' },
   { id: 'p-ada', name: 'Ada', score: '100' },
-  { id: 'p-ben', name: 'Ben', score: '90' },
-  { id: 'p-dan', name: 'Dan', score: '25' },
   { id: 'p-cleo', name: 'Cleo', score: '9' },
   { id: 'p-eve', name: 'Eve', score: '8' },
 ]
