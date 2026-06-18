@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Leaderboard</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        max-width: 480px;
+        margin: 48px auto;
+        padding: 0 16px;
+        color: #1a1a1a;
+      }
+      h1 { font-size: 1.4rem; }
+      ol { padding-left: 0; list-style: none; }
+      li {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        margin-bottom: 6px;
+      }
+      .rank { color: #999; width: 2rem; }
+      .name { flex: 1; font-weight: 600; }
+      .score { font-variant-numeric: tabular-nums; }
+    </style>
+  </head>
+  <body>
+    <h1>🏆 Leaderboard</h1>
+    <ol id="board">Loading…</ol>
+
+    <script>
+      fetch('/api/leaderboard')
+        .then((r) => r.json())
+        .then(({ leaderboard }) => {
+          const board = document.getElementById('board')
+          board.innerHTML = ''
+          leaderboard.forEach((p, i) => {
+            const li = document.createElement('li')
+            li.innerHTML =
+              '<span class="rank">#' + (i + 1) + '</span>' +
+              '<span class="name">' + p.name + '</span>' +
+              '<span class="score">' + p.score + '</span>'
+            board.appendChild(li)
+          })
+        })
+    </script>
+  </body>
+</html>

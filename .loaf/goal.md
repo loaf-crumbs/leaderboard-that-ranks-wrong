@@ -1,0 +1,3 @@
+- The leaderboard is ordered by score, highest first (110, 100, 90, 25, 9, 8)
+- Every player and every score still appears exactly once — nothing dropped or duplicated
+- The ranking is correct for any scores, not just these — two-digit and three-digit scores sort together properly

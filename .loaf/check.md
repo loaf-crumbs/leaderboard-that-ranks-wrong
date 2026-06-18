@@ -1,0 +1,6 @@
+- GET /api/leaderboard returns 200 with a `leaderboard` array of all six players
+- The scores, read top to bottom, are in descending numeric order: 110, 100, 90, 25, 9, 8
+- The first entry is Finn (110) and the last entry is Eve (8)
+- No player is missing and none appears twice — all six original names are present exactly once
+- The order is driven by numeric value, not string order: 100 and 110 rank above every two-digit score (verifiable by adding a player with score 5 and confirming they land last, or 999 and confirming they land first)
+- Loading http://localhost:3000 shows the same correct top-to-bottom order on the page

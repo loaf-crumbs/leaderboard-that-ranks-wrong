@@ -1,0 +1,4 @@
+- Look at the order you actually get: 90, 9, 8, 25, 110, 100. That's not reversed and it's not random. Try reading those numbers as if they were words in a dictionary rather than quantities.
+- Open `db.js` and look at how each `score` is written. Is it a number, or is it something that only looks like one?
+- In `server.js`, the comparator decides order with `a.score > b.score`. What does the `>` operator actually do when both sides are strings? It doesn't compare magnitude — it compares character by character, so `"90"` comes out "greater" than `"100"` because `'9'` beats `'1'`.
+- You can fix this at the comparison or at the source. Either compare the numeric values (`Number(a.score)`), or coerce the scores to real numbers when they enter the system so nothing downstream can be fooled again.
